@@ -1,0 +1,11 @@
+# Runtime state produced by vcluster-deploy.sh
+.vcluster-deploy/
+*.kubeconfig
+*.log
+
+# Local config
+*.local.env
+
+# OS noise
+.DS_Store
+Thumbs.db

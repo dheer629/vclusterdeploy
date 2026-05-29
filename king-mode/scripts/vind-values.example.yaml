@@ -1,0 +1,32 @@
+# Example vind (vCluster in Docker) configuration.
+# Pass with:  vcluster-deploy.sh --vind --vind-values vind-values.example.yaml
+#
+# Only the keys you need are required; everything here is optional.
+experimental:
+  docker:
+    # Custom Docker network for the cluster containers
+    network: "vind-net"
+
+    # Extra worker nodes (only `name` is required). The control plane is implicit.
+    nodes:
+      - name: worker-1
+        env:
+          - "NODE_ROLE=worker"
+      - name: worker-2
+        volumes:
+          - "/tmp/data:/data"      # make sure the host path exists first
+
+    # Publish container ports to the host (host:container)
+    ports:
+      - "8080:80"
+      - "8443:443"
+
+    # Bind-mount host paths into the cluster container
+    volumes:
+      - "/host/cache:/var/cache"
+
+    # Extra raw Docker run args (use sparingly)
+    args:
+      - "--cap-add=SYS_ADMIN"
+
+    # Load balancer and registry pull-through cache are enabled by default in vind.
